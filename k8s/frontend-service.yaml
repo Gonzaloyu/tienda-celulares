@@ -1,15 +1,12 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: tienda-celulares-frontend
-  namespace: tienda-celulares
-  annotations:
-    service.beta.kubernetes.io/aws-load-balancer-type: "external"
-    service.beta.kubernetes.io/aws-load-balancer-scheme: "internet-facing"
+  name: tienda-frontend
+  namespace: tienda
 spec:
   type: LoadBalancer
   selector:
-    app: tienda-celulares-frontend
+    app: tienda-frontend
   ports:
     - port: 80
       targetPort: 80

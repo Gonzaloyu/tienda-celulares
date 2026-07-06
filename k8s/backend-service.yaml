@@ -1,11 +1,11 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: tienda-celulares-backend
-  namespace: tienda-celulares
+  name: tienda-backend
+  namespace: tienda
 spec:
   selector:
-    app: tienda-celulares-backend
+    app: tienda-backend
   ports:
     - port: 3001
       targetPort: 3001

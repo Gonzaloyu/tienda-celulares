@@ -1,21 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: tienda-celulares-db
-  namespace: tienda-celulares
+  name: tienda-db
+  namespace: tienda
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: tienda-celulares-db
+      app: tienda-db
   template:
     metadata:
       labels:
-        app: tienda-celulares-db
+        app: tienda-db
     spec:
       containers:
         - name: mysql
-          image: 542768639545.dkr.ecr.us-east-1.amazonaws.com/tienda-celulares-db:eks-v1 # Colocar uri de tu imagen en ECR
+          image: 415321299177.dkr.ecr.us-east-1.amazonaws.com/tienda-db:eks-v1 # Colocar uri de tu imagen en ECR
           ports:
             - containerPort: 3306
           env:

@@ -1,5 +1,5 @@
 {
-  "name": "tienda-celulares-backend",
+  "name": "tienda-backend",
   "version": "1.0.0",
   "description": "API backend para tienda de celulares",
   "main": "server.js",

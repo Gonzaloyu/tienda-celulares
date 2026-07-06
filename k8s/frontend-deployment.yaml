@@ -1,24 +1,25 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: tienda-celulares-frontend
-  namespace: tienda-celulares
+  name: tienda-frontend
+  namespace: tienda
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: tienda-celulares-frontend
+      app: tienda-frontend
   template:
     metadata:
       labels:
-        app: tienda-celulares-frontend
+        app: tienda-frontend
     spec:
       containers:
         - name: frontend
-          image: 542768639545.dkr.ecr.us-east-1.amazonaws.com/tienda-celulares-frontend:eks-v1 # Colocar uri de tu imagen en ECR
+          image: 415321299177.dkr.ecr.us-east-1.amazonaws.com/tienda-frontend:eks-v2 # Colocar uri de tu imagen en ECR
           ports:
             - containerPort: 80
 
+          # Se agrega Resource para que Metrics Server calcule el % de CPU y Memoria para escalar 
           resources:
             requests:
               cpu: "50m"
@@ -27,6 +28,7 @@ spec:
               cpu: "300m"
               memory: "256Mi"
 
+          # HEALTH CHECKS
           readinessProbe:
             httpGet:
               path: /
@@ -40,3 +42,4 @@ spec:
               port: 80
             initialDelaySeconds: 10
             periodSeconds: 10
+
